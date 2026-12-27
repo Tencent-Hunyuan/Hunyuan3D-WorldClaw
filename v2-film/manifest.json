@@ -1,0 +1,9 @@
+{
+  "path": "media/worldclaw-2.0-full-demo-v64-1080p.mp4",
+  "bytes": 181246634,
+  "sha256": "3df83ec2c9894b6027d86d199de314d6115ba7c203c2099ff88998923b616636",
+  "parts": [
+    "demo-01.part",
+    "demo-02.part"
+  ]
+}

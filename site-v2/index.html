@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05060a" />
+  <title>WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds</title>
+  <meta name="description" content="WorldClaw 2.0 is a multi-agent framework for building interactive 3D worlds from text or a reference image. Explore the terrain, edit objects, and test character motion." />
+  <meta name="keywords" content="WorldClaw, Hunyuan3D, 3D generation, agentic AI, open world, terrain generation, computer graphics" />
+  <meta name="author" content="Tencent Hunyuan3D" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WorldClaw 2.0" />
+  <meta property="og:title" content="WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds" />
+  <meta property="og:description" content="WorldClaw 2.0 is a multi-agent framework for building interactive 3D worlds from text or a reference image. Explore the terrain, edit objects, and test character motion." />
+  <meta property="og:image" content="https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/assets/rift/classic-lanes.webp" />
+  <meta property="og:image:alt" content="A full oblique view of the Rift with two crystal strongholds, roadside camps and an observatory along its three forest lanes." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds" />
+
+  <script>
+    document.documentElement.classList.add("js");
+    // safety net: show the hero even if a script fails to load
+    setTimeout(function () { document.body && document.body.classList.add("hero-ready"); }, 3000);
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="assets/rift/classic-lanes.webp" fetchpriority="high" />
+
+  <link rel="preload" as="font" type="font/woff2" href="css/fonts/inter-tight-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=4ddcb483212c" />
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="js/main.js?v=36ba58bbef3d"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><em></em></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ───────────────────────── Navigation ───────────────────────── -->
+  <header class="nav" data-nav>
+    <div class="nav-progress"><i data-progress></i></div>
+    <a class="brand" href="#top" aria-label="WorldClaw 2.0 — back to top">
+      <svg class="brand-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1.9 20.75 6.95v10.1L12 22.1 3.25 17.05V6.95z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.35 16.15 10.05 10.2 12.15 13.35 14.85 8.05 17.65 16.15z" fill="currentColor"/></svg>
+      <span>WorldClaw</span>
+    </a>
+    <nav class="nav-links" aria-label="WorldClaw project sections">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#results" data-section="results"><i>01</i>2.0 Results</a>
+      <a href="#abstract" data-section="abstract"><i>02</i>Abstract</a>
+      <a href="#method" data-section="method"><i>03</i>Method</a>
+      <a href="#conclusion" data-section="conclusion"><i>04</i>Conclusion</a>
+      <a href="#citation" data-section="citation"><i>05</i>2.0 Citation</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="./v1/" target="_blank" rel="noopener noreferrer">WorldClaw 1.0</a>
+      <button class="nav-burger" type="button" aria-label="Open navigation" aria-expanded="false" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" data-menu aria-hidden="true">
+    <nav aria-label="WorldClaw project sections">
+      <a href="#results"><i>01</i>2.0 Results</a>
+      <a href="#abstract"><i>02</i>Abstract</a>
+      <a href="#method"><i>03</i>Method</a>
+      <a href="#conclusion"><i>04</i>Conclusion</a>
+      <a href="#citation"><i>05</i>2.0 Citation</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="./v1/" target="_blank" rel="noopener noreferrer">WorldClaw 1.0 project page</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ───────────────────────── Hero ───────────────────────── -->
+    <div class="hero-page">
+      <section class="hero" id="top" data-hero>
+        <canvas class="hero-canvas" data-terrain aria-hidden="true"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <canvas class="hero-particles" data-particles aria-hidden="true"></canvas>
+
+        <div class="hero-grid shell">
+          <div class="hero-intro">
+            <h1 class="hero-title" aria-label="WorldClaw 2.0">
+              <span data-split-chars>WorldClaw</span> <span class="hero-accent" data-split-chars>2.0</span>
+            </h1>
+            <p class="hero-summary" data-hero-in>WorldClaw 2.0 is a <strong>multi-agent framework</strong> <span class="aside">(e.g., <span>HY-series, ...)</span></span> that shapes terrain, objects, and characters from text or a visual reference. Walk through the scene, rearrange objects, and simulate how characters interact with their surroundings.</p>
+            <div class="hero-styles" data-hero-in>
+              <div class="rift-note">
+                <p class="rift-description" data-style-note>Look for roadside camps, stone ruins and a brass observatory on the middle lane.</p>
+                <button class="rift-detail" type="button" data-rift-detail aria-label="See the watch camp" aria-haspopup="dialog">
+                  <img data-detail-thumb src="assets/rift/classic-detail-thumb.webp" width="256" height="164" alt="" />
+                </button>
+              </div>
+              <div class="style-switch" data-style-switch role="group" aria-label="Choose a Summoner’s Rift style"></div>
+            </div>
+          </div>
+          <figure class="hero-world" data-hero-world aria-label="Summoner’s Rift">
+            <button type="button" class="rift-stage" data-rift-gallery aria-label="Enlarge Summoner’s Rift and browse the four styles">
+              <span class="world-stack" data-world-stack data-tilt>
+                <img class="is-active" src="assets/rift/classic-lanes.webp" width="2576" height="1568" fetchpriority="high" alt="A full oblique view of the Rift with two crystal strongholds, roadside camps and an observatory along its three forest lanes." />
+              </span>
+              <span class="rift-expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+              </span>
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <dl class="project-credits shell" id="credits" aria-label="Project credits">
+        <div>
+          <dt>Project Sponsor</dt>
+          <dd><strong>Yonglong Tian</strong></dd>
+        </div>
+        <div>
+          <dt>Project Leader</dt>
+          <dd><strong>Chunchao Guo</strong>, <strong>Yang Li</strong></dd>
+        </div>
+        <div>
+          <dt>Contributor List</dt>
+          <dd><strong>Jinpeng Li</strong>, <strong>Yuxin Wen</strong>, <strong>Keyang Ye</strong>, <strong>Hanze Jia</strong>, <strong>Yang Li</strong>, <strong>Chunchao Guo</strong>, <strong>Yonglong Tian</strong></dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- ───────────────────────── Teaser video ───────────────────────── -->
+    <section class="teaser" id="overview">
+      <div class="shell teaser-head">
+        <h2 class="display">What can WorldClaw&nbsp;2.0 <em>bring to life?</em></h2>
+      </div>
+      <div class="teaser-pin" data-teaser-pin>
+        <div class="teaser-frame" data-teaser-frame data-cursor="Play">
+          <video class="teaser-video" data-teaser-video src="media/worldclaw-2.0-full-demo-v64-1080p.mp4" poster="media/worldclaw-2.0-full-demo-v64-1080p-first-frame.webp" aria-label="WorldClaw 2.0 full demo" muted loop playsinline preload="metadata"></video>
+          <div class="teaser-shade" aria-hidden="true"></div>
+          <div class="teaser-controls">
+            <button class="icon-btn" type="button" data-teaser-toggle aria-label="Play the full demo">
+              <svg class="i-play fill" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="i-pause fill" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="teaser-scrub">
+              <input type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through the full demo" data-teaser-seek />
+              <div class="teaser-scrub-fill" data-teaser-fill></div>
+            </div>
+            <span class="teaser-time mono"><span data-teaser-cur>0:00</span> / <span data-teaser-dur>–:––</span></span>
+            <button class="icon-btn" type="button" data-teaser-sound aria-label="Unmute">
+              <svg class="i-muted" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>
+              <svg class="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-teaser-full aria-label="Enlarge the full demo">
+              <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 01 Results ───────────────────────── -->
+    <section class="results section" id="results" data-results>
+      <div class="results-aura" aria-hidden="true"></div>
+      <div class="shell results-shell">
+        <header class="section-head results-head">
+          <h2 class="display">The world <em>atlas.</em></h2>
+          <p class="lede reveal-up">Choose a world for a closer look.</p>
+        </header>
+
+        <div class="rail-wrap reveal-up">
+          <div class="rail" role="listbox" aria-label="Generated worlds" tabindex="0" data-rail></div>
+          <div class="rail-nav">
+            <button class="icon-btn" type="button" data-rail-prev aria-label="Previous world"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <span class="rail-count mono"><b data-scene-index>01</b> / <span data-scene-total>09</span></span>
+            <button class="icon-btn" type="button" data-rail-next aria-label="Next world"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="viewer reveal-up" data-viewer>
+            <div class="viewer-screen" data-viewer-screen data-cursor="Drag">
+              <video class="viewer-base" data-v-base muted loop playsinline preload="none"></video>
+              <div class="viewer-overlay" data-v-overlay>
+                <video data-v-top muted loop playsinline preload="none"></video>
+              </div>
+              <div class="viewer-handle" role="slider" aria-label="RGB comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0" data-v-handle><span><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+              <span class="viewer-label viewer-label-l mono">RGB</span>
+              <span class="viewer-label viewer-label-r mono" data-v-label>Instance</span>
+              <div class="viewer-scan" aria-hidden="true"></div>
+              <button class="icon-btn viewer-playback" type="button" data-v-play aria-label="Pause camera pan">
+                <svg class="i-play fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+                <svg class="i-pause fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              </button>
+              <button class="icon-btn viewer-expand" type="button" data-v-expand aria-label="Enlarge camera pan"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            </div>
+            <div class="channels" role="group" aria-label="Camera pan render channel" data-channels></div>
+          </div>
+
+          <aside class="scene-card reveal-up" data-scene-card>
+            <div class="scene-card-top">
+              <span class="chip mono" data-scene-type>Three-lane arena</span>
+              <span class="mono muted" data-scene-num>01 / 09</span>
+            </div>
+            <h3 class="scene-name" data-scene-name>Summoner’s Rift</h3>
+            <figure class="prompt">
+              <figcaption class="mono">Scene prompt</figcaption>
+              <blockquote data-scene-prompt></blockquote>
+            </figure>
+            <button type="button" class="scene-layout" data-scene-layout-wrap data-cursor="View" aria-label="Enlarge the global view">
+              <img data-scene-layout alt="" width="1400" height="1024" loading="lazy" decoding="async" />
+              <span class="mono scene-layout-tag">Global view
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </span>
+            </button>
+          </aside>
+        </div>
+
+        <div class="views" data-views></div>
+
+        <section class="embodied-results" id="single-image-scenes" aria-labelledby="single-image-title">
+          <header class="embodied-head">
+            <h2 class="display" id="single-image-title"><span>From a Single Image</span> <em>to a 3D Scene</em></h2>
+            <p class="lede">WorldClaw turns a single image into an editable 3D scene with textured geometry and physical properties. Each film starts with the source image, moves beyond the original viewpoint and reveals the scene’s depth, surface normals and individual objects. Watch how wind and rain change the scene in the final seconds.</p>
+          </header>
+
+          <div class="home-exhibits street-films">
+            <section aria-labelledby="tree-street-title">
+              <div class="home-screen">
+                <video src="demos/worldclaw_events_v64/stills/trees-v80-film-a2924294f9a83f.mp4" poster="demos/worldclaw_events_v64/stills/tree-v80-cover-365f2432876269.webp" width="1080" height="1630" controls playsinline preload="none" aria-label="Wind scatters leaves on a sunlit boulevard"></video>
+              </div>
+              <div class="home-caption"><h3 id="tree-street-title">Sunlit boulevard</h3></div>
+              <p>A gust sends leaves swirling across the street.</p>
+              <button class="photo-open" hidden type="button" aria-haspopup="dialog" aria-controls="scene-comparison" aria-label="Compare Sunlit boulevard with the photo" data-place="Sunlit boulevard" data-ratio="0.662576687" data-photo="demos/worldclaw_events_v64/stills/tree-reference-old-838149027f.png" data-render="demos/worldclaw_events_v64/stills/tree-v80-render-489e0f354d0ca8.png" data-clip="demos/worldclaw_events_v64/stills/tree-v80-walk-a8aa2a5b56769f.mp4">
+                <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M7 4H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-4"/></svg>
+                Compare with photo
+              </button>
+            </section>
+            <section aria-labelledby="dusk-boulevard-title">
+              <div class="home-screen">
+                <video src="demos/worldclaw_events_v64/stills/boulevard-v81-film-19a0233c48816e.mp4" poster="demos/worldclaw_events_v64/stills/boulevard-v81-cover-1cefc89e962269.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="A downpour on Shennan Avenue in Shenzhen · 深南大道"></video>
+              </div>
+              <div class="home-caption"><h3 id="dusk-boulevard-title"><span class="caption-detail">Downpour on </span>Shennan Avenue · <span class="local-name" lang="zh-Hans">深南大道</span></h3></div>
+              <p>Headlights reflect off the wet road as heavy rain sweeps across Shenzhen.</p>
+              <button class="photo-open" hidden type="button" aria-haspopup="dialog" aria-controls="scene-comparison" aria-label="Compare Shennan Avenue, Shenzhen with the photo" data-place="Shennan Avenue, Shenzhen" data-ratio="1.777777778" data-photo="demos/worldclaw_events_v64/stills/boulevard-reference-old-b75f720eb5.png" data-render="demos/worldclaw_events_v64/stills/boulevard-v81-render-fae4951d68f31a.png" data-clip="demos/worldclaw_events_v64/stills/boulevard-v81-walk-bd8d5a250c0b5b.mp4">
+                <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M7 4H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-4"/></svg>
+                Compare with photo
+              </button>
+            </section>
+            <section aria-labelledby="yunnan-street-title">
+              <div class="home-screen">
+                <video src="demos/worldclaw_events_v64/stills/lantern-v80-showcase-2c3e55ec548e82.mp4" poster="demos/worldclaw_events_v64/stills/shops-v80-cover-8e5c48db18a5ad.webp" width="1612" height="1080" controls playsinline preload="none" aria-label="A silk scarf and a red lantern in Lijiang Old Town · 丽江古城"></video>
+              </div>
+              <div class="home-caption"><h3 id="yunnan-street-title">Silk and lanterns in Lijiang Old Town · <span class="local-name" lang="zh-Hans">丽江古城</span></h3></div>
+              <p>A turquoise silk scarf drifts into a tea shop and catches on a red lantern.</p>
+              <button class="photo-open" hidden type="button" aria-haspopup="dialog" aria-controls="scene-comparison" aria-label="Compare Lijiang Old Town with the photo" data-place="Lijiang Old Town" data-ratio="1.492592593" data-photo="demos/worldclaw_events_v64/stills/shops-reference-old-edbefae538.png" data-render="demos/worldclaw_events_v64/stills/shops-v80-render-6b109c2eb13d6d.png" data-clip="demos/worldclaw_events_v64/stills/shops-v80-walk-68969b620b3359.mp4">
+                <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M7 4H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-4"/></svg>
+                Compare with photo
+              </button>
+            </section>
+          </div>
+        </section>
+
+        <section class="embodied-results" id="embodied-ai" aria-labelledby="embodied-title">
+          <header class="embodied-head">
+            <h2 class="display" id="embodied-title">A Simulated Home <em>for Embodied AI</em></h2>
+            <p class="lede">Tour the chalet and see how its furniture and appliances work. Follow a robot as it clears space for tea, returns a book to its shelf, or switches on the range hood when it detects cooking fumes.</p>
+          </header>
+
+          <div class="home-exhibits">
+            <section class="room-exhibit" aria-labelledby="room-title">
+              <h3 id="room-title">Inside the home</h3>
+              <div class="home-screen">
+                <video src="media/smart-home/rooms/tour-six.mp4?v=a5e0cd7cd1" poster="media/smart-home/rooms/tour-six.webp?v=a5e0cd7cd1" width="1280" height="720" controls playsinline preload="none" aria-label="A walk at dusk through six spaces in the chalet">
+                  <track kind="chapters" srclang="en" label="Rooms" src="media/smart-home/rooms/tour-six.vtt?v=a5e0cd7cd1">
+                </video>
+              </div>
+              <div class="home-caption"><h4>A walk at dusk</h4><time datetime="PT30S">0:30</time></div>
+              <p>Step inside at dusk, from the coats by the door to the lamps beside the bed.</p>
+              <a class="home-room-link" data-room-views href="media/smart-home/rooms/evening/living-room.webp">View room photos <span aria-hidden="true">↗</span></a>
+            </section>
+
+            <section class="response-exhibit" id="home-systems" aria-labelledby="robot-decisions">
+              <h3 id="robot-decisions">Long-horizon robot tasks</h3>
+              <div class="home-screen" id="response-player">
+                <video src="media/smart-home/responses/water-flow.mp4?v=d08cd10fad" poster="media/smart-home/responses/water-flow.webp?v=d08cd10fad" width="1280" height="720" controls playsinline preload="none" aria-label="The overflowing shower. The robot spots water spreading across the tiles. From the doorway it shuts the valve, then follows the dry edge.">
+                  <track kind="descriptions" srclang="en" label="English scene descriptions" src="media/smart-home/responses/water-flow.vtt?v=d08cd10fad">
+                </video>
+              </div>
+              <div class="home-caption">
+                <h4>The overflowing shower</h4>
+                <div class="object-nav" hidden>
+                  <span class="object-count" aria-hidden="true">1 / 4</span>
+                  <button type="button" data-response-prev aria-controls="response-player" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+                  <button type="button" data-response-next aria-controls="response-player" aria-label="Next case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+                </div>
+              </div>
+              <p>The robot spots water spreading across the tiles. From the doorway it shuts the valve, then follows the dry edge.</p>
+              <span class="sr-only" role="status"></span>
+              <noscript><p><a class="home-room-link" href="media/smart-home/responses/power-circuit.mp4?v=77528e7abc">Why the desk goes dark</a> · <a class="home-room-link" href="media/smart-home/responses/air-saute.mp4?v=076e886ff4">Clearing the kitchen air</a> · <a class="home-room-link" href="media/smart-home/responses/household-manipulation.mp4?v=ec9ba7a5e0">Through the robot’s eyes</a></p></noscript>
+            </section>
+
+            <section class="furniture-exhibit" aria-labelledby="furniture-title">
+              <h3 id="furniture-title">Furniture in motion</h3>
+              <div class="home-screen" id="object-player">
+                <video src="media/smart-home/objects/office-chair.mp4" poster="media/smart-home/objects/office-chair.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Office chair. The seat rises and lowers, the backrest reclines, and the chair swivels away from the desk."></video>
+              </div>
+              <div class="object-caption">
+                <h4 data-object-name>Office chair</h4>
+                <div class="object-nav" data-object-nav hidden>
+                  <span class="object-count" aria-hidden="true" data-object-count>1 / 5</span>
+                  <button type="button" data-object-prev aria-controls="object-player" aria-label="Previous object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+                  <button type="button" data-object-next aria-controls="object-player" aria-label="Next object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+                </div>
+              </div>
+              <p data-object-action>The seat rises and lowers, the backrest reclines, and the chair swivels away from the desk.</p>
+              <span class="sr-only" role="status" data-object-status></span>
+            </section>
+          </div>
+
+        </section>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 02 Abstract ───────────────────────── -->
+    <section class="abstract section" id="abstract">
+      <div class="shell">
+        <header class="section-head research-head">
+          <p class="eyebrow"><span class="mono">02</span>Abstract</p>
+          <h2 class="display">A world built around <em>what happens in it.</em></h2>
+        </header>
+        <div class="research-columns">
+          <p>WorldClaw 2.0 turns text, reference images, or coarse 3D geometry into an editable world. A shared script gives the scene its layout and its characters a reason to move through it.</p>
+          <p>To build each asset, the agents generate meshes with Hunyuan3D, adapt models from Tencent’s internal game asset library, or write modeling code. They can combine these approaches within a single asset.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 03 Method ───────────────────────── -->
+    <section class="method section" id="method">
+      <div class="shell">
+        <header class="section-head research-head">
+          <p class="eyebrow"><span class="mono">03</span>Method</p>
+          <h2 class="display">Building from <em>a shared script.</em></h2>
+          <p class="lede">Each round begins with the world as it stands. A new request can change one surface, reshape a route, or give a character a different task.</p>
+        </header>
+        <div class="method-layout">
+          <nav class="method-flow" aria-label="World authoring steps">
+            <div class="flow-track">
+              <div class="flow-node flow-input">
+                <math aria-label="Text, images and coarse geometry"><msub><mi>q</mi><mi>k</mi></msub><mo>,</mo><msub><mi>ℐ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>𝒢</mi><mi>k</mi></msub></math>
+                <strong>Creator input</strong>
+                <small>Text, images, or geometry</small>
+              </div>
+              <span class="flow-link" aria-hidden="true"><i></i></span>
+              <a class="flow-node" href="#method-scripting" aria-controls="method-scripting">
+                <math aria-hidden="true"><msub><mi>𝒫</mi><mi>k</mi></msub></math>
+                <strong>World scripting</strong>
+                <small>Plan the action</small>
+              </a>
+              <span class="flow-link" aria-hidden="true"><i></i></span>
+              <a class="flow-node" href="#method-scene" aria-controls="method-scene">
+                <math aria-hidden="true"><mi>H</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>,</mo><msub><mi>d</mi><mi>j</mi></msub><mo>(</mo><mi>𝐱</mi><mo>)</mo></math>
+                <strong>Terrain and objects</strong>
+                <small>Build the environment</small>
+              </a>
+              <span class="flow-link" aria-hidden="true"><i></i></span>
+              <a class="flow-node" href="#method-characters" aria-controls="method-characters">
+                <math aria-hidden="true"><mo>(</mo><msub><mi>ℰ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>𝒞</mi><mi>k</mi></msub><mo>)</mo><mo>↦</mo><msub><mi>𝒲</mi><mi>k</mi></msub></math>
+                <strong>Characters and motion</strong>
+                <small>Animate the cast</small>
+              </a>
+              <span class="flow-link" aria-hidden="true"><i></i></span>
+              <a class="flow-node flow-output" href="#method-physics" aria-controls="method-physics">
+                <math aria-hidden="true"><msub><mi>x</mi><mi>t</mi></msub><mo>↦</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></math>
+                <strong>Physical simulation</strong>
+                <small>Set the world in motion</small>
+              </a>
+            </div>
+          </nav>
+          <div class="method-modules">
+            <article class="method-module" id="method-scripting">
+              <h3>World scripting</h3>
+              <p>At round <i>k</i>, the planner updates the previous script in light of the current world and any new text instructions <i>q<sub>k</sub></i>, reference images <i>ℐ<sub>k</sub></i>, or coarse 3D geometry <i>𝒢<sub>k</sub></i>. When provided, the geometry constrains terrain relief, building footprints, and the relative positions of landmarks. The revised script <i>𝒫</i> records who acts, where the action happens, and which objects it requires.</p>
+              <div class="equation-panel">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>𝒫</mi><mi>k</mi></msub><mo>=</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>𝒫</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>𝒲</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>q</mi><mi>k</mi></msub><mo separator="true">,</mo><msub><mi>ℐ</mi><mi>k</mi></msub><mo separator="true">,</mo><msub><mi>𝒢</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{P}_k = F_{\mathrm{script}}(\mathcal{P}_{k-1},\mathcal{W}_{k-1},q_k,\mathcal{I}_k,\mathcal{G}_k)</annotation></semantics></math>
+              </div>
+            </article>
+            <article class="method-module" id="method-scene">
+              <h3>Terrain and objects</h3>
+              <p>A height field <i>H(x, y)</i> sets the ground elevation. For a rock arch, the surface where the local signed distance field <i>d<sub>j</sub></i> equals zero traces both the crest and the underside. The scene agent then builds and places objects to fit their surroundings.</p>
+              <div class="equation-panel">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>𝒮</mi><mi>H</mi></msub><mo>=</mo><mo stretchy="false">{</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>H</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∣</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>∈</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S}_H = \{(x,y,H(x,y)) \mid (x,y)\in\Omega\}</annotation></semantics></math>
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>𝒮</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false">{</mo><mi>𝐱</mi><mo>∈</mo><msub><mi mathvariant="normal">Ω</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>d</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>𝐱</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S}_j = \{\mathbf{x}\in\Omega_j \mid d_j(\mathbf{x})=0\}</annotation></semantics></math>
+              </div>
+            </article>
+            <article class="method-module" id="method-characters">
+              <h3>Characters and motion</h3>
+              <p>The agents fit each character’s motion to its anatomy and the action in the script, from a person’s stride to the rotation of a robot’s joints. They place the animated cast <i>𝒞</i> in the environment <i>ℰ</i> so that feet meet the ground and hands can reach the objects they use.</p>
+              <div class="equation-panel">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>ℰ</mi><mi>k</mi></msub><mo separator="true">,</mo><msub><mi>𝒞</mi><mi>k</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>ℰ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>𝒞</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>𝒫</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\mathcal{E}_k,\mathcal{C}_k) = F_{\mathrm{author}}(\mathcal{E}_{k-1},\mathcal{C}_{k-1},\mathcal{P}_k)</annotation></semantics></math>
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>𝒲</mi><mi>k</mi></msub><mo>=</mo><mi mathvariant="normal">Compose</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ℰ</mi><mi>k</mi></msub><mo separator="true">,</mo><msub><mi>𝒞</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{W}_k = \operatorname{Compose}(\mathcal{E}_k,\mathcal{C}_k)</annotation></semantics></math>
+              </div>
+            </article>
+            <article class="method-module" id="method-physics">
+              <h3>Physical simulation</h3>
+              <p>The physical model <i>Φ</i> gives objects mass, collision shapes, and joints. At each step MuJoCo advances positions and velocities <i>x</i> under the controls and forces <i>u</i>. A Blender replay makes the resulting contacts visible on the original meshes.</p>
+              <div class="equation-panel">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msubsup><mrow><mi mathvariant="normal">Step</mi><mo>⁡</mo></mrow><mi mathvariant="normal">Φ</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">J</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi></mrow></msubsup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_{t+1} = \operatorname{Step}^{\mathrm{MuJoCo}}_{\Phi}(x_t,u_t)</annotation></semantics></math>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 04 Conclusion ───────────────────────── -->
+    <section class="conclusion section" id="conclusion">
+      <div class="shell">
+        <header class="section-head research-head">
+          <p class="eyebrow"><span class="mono">04</span>Conclusion</p>
+          <h2 class="display">Editable worlds for <em>games and robotics.</em></h2>
+        </header>
+        <div class="research-columns">
+          <p>WorldClaw 2.0 builds 3D worlds with terrain, objects and animated characters. Creators can edit the layout, change how a character moves, and run the simulation again to see the effect.</p>
+          <p>The atlas shows nine generated landscapes. In the simulated home, the robot can return a book to its shelf or shut off a shower when it detects water spreading across the floor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 05 Citation ───────────────────────── -->
+    <section class="citation section" id="citation">
+      <div class="shell citation-grid">
+        <div>
+          <p class="eyebrow reveal-up"><span class="mono">05</span>Project page citation</p>
+          <h2 class="display" data-split-words>Cite <em>WorldClaw 2.0</em></h2>
+          <p class="lede reveal-up">Use this BibTeX entry to cite the scenes and interactive demonstrations on this project page.</p>
+        </div>
+        <div class="bib reveal-up" data-spotlight>
+          <div class="bib-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mono">worldclaw-2.0.bib</span>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy>
+              <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
+              <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+          <pre class="bib-code" data-bib tabindex="0"></pre>
+          <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────────────────── Footer ───────────────────────── -->
+  <footer class="footer">
+    <div class="shell footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1.9 20.75 6.95v10.1L12 22.1 3.25 17.05V6.95z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.35 16.15 10.05 10.2 12.15 13.35 14.85 8.05 17.65 16.15z" fill="currentColor"/></svg>
+          <span>WorldClaw</span>
+        </a>
+        <p>Agentic Generation of Interactive 3D Worlds. Built by the Tencent Hunyuan3D team.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer sections">
+        <span class="mono">Sections</span>
+        <a href="#results">Results</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#conclusion">Conclusion</a><a href="#citation">2.0 Citation</a>
+      </nav>
+      <nav class="footer-nav" aria-label="Resources">
+        <span class="mono">Resources</span>
+        <a href="https://arxiv.org/abs/2608.05248" target="_blank" rel="noopener noreferrer">WorldClaw 1.0 paper</a>
+        <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw/tree/427e5f953bbc2eedccbf82415cc597387d47e5d9" target="_blank" rel="noopener noreferrer">WorldClaw 1.0 on GitHub</a>
+        <a href="#citation">WorldClaw 2.0 BibTeX</a>
+        <button type="button" class="link-btn" data-attr-open>Attributions</button>
+      </nav>
+    </div>
+    <div class="footer-word" aria-hidden="true" data-footer-word><span>WorldClaw</span></div>
+    <div class="shell footer-notice">
+      <p>Unless otherwise stated, all images, 3D assets, and other visual content displayed on this website are owned by Tencent. No rights or licenses to Tencent-owned content are granted. All rights reserved.</p>
+      <p class="mono">© 2026 Tencent Hunyuan3D</p>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────── Overlays ───────────────────────── -->
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Enlarged view" hidden>
+    <div class="lightbox-backdrop" data-lb-close></div>
+    <div class="lightbox-panel">
+      <header class="lightbox-head">
+        <div class="lightbox-title"><strong data-lb-title></strong><span class="mono" data-lb-sub></span></div>
+        <div class="lightbox-tools">
+          <span class="mono muted" data-lb-count></span>
+          <button class="icon-btn" type="button" data-lb-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+      </header>
+      <div class="lightbox-stage" data-lb-stage></div>
+      <footer class="lightbox-foot">
+        <button class="icon-btn" type="button" data-lb-prev aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <p class="lightbox-caption" data-lb-caption></p>
+        <button class="icon-btn" type="button" data-lb-next aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="lightbox attr" data-attr role="dialog" aria-modal="true" aria-label="Attributions" hidden>
+    <div class="lightbox-backdrop" data-attr-close></div>
+    <div class="lightbox-panel attr-panel">
+      <header class="lightbox-head">
+        <div class="lightbox-title"><strong>Third-party materials.</strong><span class="mono">Attributions</span></div>
+        <button class="icon-btn" type="button" data-attr-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </header>
+      <div class="attr-body">
+        <p class="muted">Some scatter assets in the summer world are sourced from Sketchfab, each licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0</a>.</p>
+        <ul data-attr-list></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast mono" data-toast role="status" aria-live="polite"></div>
+  <dialog id="scene-comparison" aria-labelledby="comparison-place" aria-describedby="comparison-hint">
+    <div class="photo-panel">
+      <div class="photo-bar">
+        <h3 data-heading id="comparison-place"></h3>
+        <button type="button" data-exit aria-label="Close comparison" autofocus>
+          <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg>
+        </button>
+      </div>
+      <div data-frame>
+        <img data-still alt="First rendered frame" draggable="false">
+        <video data-motion muted playsinline preload="none" hidden aria-label="8.5-second 3D walkthrough"></video>
+        <img data-original alt="Reference photograph" draggable="false">
+        <span class="photo-tag" data-left>Photo</span>
+        <span class="photo-tag" data-right>3D</span>
+        <span class="photo-handle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg>
+        </span>
+        <input data-range aria-label="Photo and 3D divider" type="range" min="0" max="100" value="50">
+      </div>
+      <div class="photo-actions">
+        <button type="button" data-reset>First frame</button>
+        <button type="button" data-play data-state="Play walkthrough">
+          <svg class="fill" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor"><path d="M3 1l11 7-11 7Z"/><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>
+          <span>Play walkthrough</span>
+        </button>
+      </div>
+      <p data-status id="comparison-hint" role="status"></p>
+    </div>
+  </dialog>
+  <script type="module" src="demos/worldclaw_events_v64/compare-347f9e0da87e.js"></script>
+</body>
+</html>
