@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="assets/v2/worldclaw-icon.png" width="42" height="42" align="middle" alt="">&nbsp;WorldClaw 2.0<br>
+  <img src="assets/v2/worldclaw-icon.png" width="42" height="42" align="top" alt="">&nbsp;WorldClaw 2.0<br>
   <sub>Agentic&nbsp;Generation&nbsp;of Interactive&nbsp;3D&nbsp;Worlds</sub>
 </h1>
 
