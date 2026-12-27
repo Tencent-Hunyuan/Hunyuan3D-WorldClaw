@@ -1,39 +1,27 @@
-# WorldClaw: Agentic 3D Open-world Generation at Scale
+# WorldClaw 2.0
 
-<p align="center">
-  <a href="https://arxiv.org/abs/2608.05248" target="_blank">
-    <img src="https://img.shields.io/badge/-arXiv-%23b91c1c?style=flat&logo=arxiv&logoColor=white&labelColor=%23b91c1c" alt="arXiv Paper">
-  </a>
-  <a href="https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/" target="_blank">
-    <img src="https://img.shields.io/badge/-ProjectPage-%233271ff?style=flat&logo=googlechrome&logoColor=white&labelColor=%233271ff" alt="Project Page">
-  </a>
-  <a href="https://huggingface.co/papers/2608.05248" target="_blank">
-    <img src="https://img.shields.io/badge/-huggingface-%23F59E0B?style=flat&logo=huggingface&logoColor=white&labelColor=%23F59E0B" alt="Hugging Face">
-  </a>
-</p>
+[Explore WorldClaw 2.0](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/) · [Watch the demo](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/#overview) · [WorldClaw 1.0](./README-1.0.md)
 
-<p align="center">
-  <img src="assets/teaser.jpg" width="95%">
-</p>
+WorldClaw 2.0 is a multi-agent framework that builds editable 3D worlds from text, a reference image, or a rough 3D layout. You can walk through a scene, rearrange objects, and simulate how characters interact with their surroundings.
 
-## 📰 News
-- 2026.08.07: [Paper](https://arxiv.org/abs/2608.05248) and [project page](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/) are released!
+[![An oblique view of a WorldClaw landscape with two strongholds, three lanes and a river](assets/v2/worldclaw.webp)](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/)
 
-## 📖 Method
+## Explore the project
 
-<p align="center">
-  <img src="assets/pipeline.jpg" width="95%">
-</p>
+- [The world atlas](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/#results) presents nine scenes. Switch between color, depth, surface normals and instance masks at the same camera position.
+- [From a single image to a 3D scene](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/#single-image-scenes) shows how a scene changes as the camera moves beyond the reference view. Watch the wind pick up, a downpour hit a boulevard, or silk move among lanterns.
+- [A simulated home for embodied AI](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/#embodied-ai) shows how a robot responds to events and interacts with furniture.
 
+## Project credits
 
+| Role | Team |
+| --- | --- |
+| Project Sponsor | **Yonglong Tian** |
+| Project Leader | **Chunchao Guo**, **Yang Li** |
+| Contributor List | **Jinpeng Li**, **Yuxin Wen**, **Keyang Ye**, **Hanze Jia**, **Yang Li**, **Chunchao Guo**, **Yonglong Tian** |
 
-## 📝 Citation
+[Method](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/#method) · [Cite WorldClaw 2.0](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/#citation)
 
-```bib
-@article{guo2026worldclaw,
-  title={WorldClaw: Agentic 3D Open-World Generation at Scale},
-  author={Guo, Chunchao and Li, Jinpeng and Li, Yang and Huang, Zilong},
-  journal={arXiv preprint arXiv:2608.05248},
-  year={2026}
-}
-```
+## WorldClaw 1.0
+
+[Original project page](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/v1/) · [Overview and citation](./README-1.0.md) · [Paper](https://arxiv.org/abs/2608.05248)
