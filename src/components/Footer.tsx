@@ -31,6 +31,7 @@ export function Footer() {
 
         <nav className="footer-nav" aria-label="Resources">
           <span>Resources</span>
+          <a href="../">WorldClaw 2.0</a>
           <a href={paperUrl} target="_blank" rel="noreferrer">
             ArXiv
           </a>

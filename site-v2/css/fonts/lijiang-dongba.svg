@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="92" viewBox="0 0 128 92"
+     role="img" aria-labelledby="place-name">
+  <title id="place-name">Lijiang in Naxi Dongba script</title>
+  <g fill="none" stroke="#f3f1ea" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="5">
+      <!-- Flow: an open arch above two curls sharing a central stem. -->
+      <path d="M25 29 C23 17 31 7 43 7 C55 7 61 20 51 28"/>
+      <path d="M24 36 C15 40 19 50 29 49 C39 48 43 36 40 25
+               C41 39 47 50 58 49 C70 48 73 34 63 34 C60 34 58 35 56 37"/>
+      <!-- Egg: a closed oval to the right, lower than the arch. -->
+      <ellipse cx="95" cy="37" rx="14" ry="9" transform="rotate(-6 95 37)"/>
+    </g>
+    <!-- Place: a raised strip with sprouting strokes, above a second ground line. -->
+    <g stroke-width="3.8">
+      <path d="M6 81 L122 71 M17 79 L16 66 L111 58 L103 72"/>
+      <path d="M32 78 L29 65 M58 76 L62 62 M70 75 L74 61 M89 73 L97 60"/>
+      <path d="M32 64 L26 58 M37 64 L33 55 M46 63 L44 54
+               M63 62 L59 56 M70 61 L70 52 M79 60 L81 51
+               M92 59 L89 53 M98 59 L101 48 M104 58 L110 51"/>
+      <path d="M19 88 L107 80"/>
+    </g>
+  </g>
+</svg>
