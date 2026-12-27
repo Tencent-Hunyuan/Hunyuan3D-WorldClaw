@@ -1,4 +1,7 @@
-<h1 align="justify">WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds</h1>
+<h1 align="center">
+  <img src="assets/v2/worldclaw-icon.png" width="42" height="42" align="top" alt="">&nbsp;WorldClaw 2.0<br>
+  <sub>Agentic&nbsp;Generation&nbsp;of Interactive&nbsp;3D&nbsp;Worlds</sub>
+</h1>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2608.05248" target="_blank">
