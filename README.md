@@ -4,7 +4,7 @@
 </h1>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2608.05248" target="_blank">
+  <a href="https://arxiv.org/pdf/2612.43629" target="_blank">
     <img src="https://img.shields.io/badge/-Arxiv-%23b91c1c?style=flat&logo=arxiv&logoColor=white&labelColor=%23b91c1c" alt="Arxiv">
   </a>
   <a href="https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/" target="_blank">
@@ -26,7 +26,7 @@
 
 ## 📰 News
 - 2026.12.28: The Hunyuan3D MCP Creative Workshop is coming soon!
-- 2026.12.27: The [WorldClaw 2.0](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/) project page and [paper](https://arxiv.org/abs/2608.05248 "WorldClaw 1.0 paper, pending the 2.0 link") are released!
+- 2026.12.27: The [WorldClaw 2.0](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/) project page and [paper](https://arxiv.org/pdf/2612.43629) are released!
 - 2026.08.07: The [WorldClaw 1.0](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/v1/) project page and [paper](https://arxiv.org/abs/2608.05248) are released!
 
 ## 📖 Method
