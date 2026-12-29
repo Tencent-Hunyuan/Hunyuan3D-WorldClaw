@@ -25,7 +25,7 @@
 </p>
 
 ## 📰 News
-- 2026.12.28: The Hunyuan3D MCP Creative Workshop is coming soon!
+- 2026.12.28: The Hy3D MCP Creative Workshop is coming soon! You'll be able to create your own 3D assets and worlds!
 - 2026.12.27: The [WorldClaw 2.0](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/) project page and [paper](https://arxiv.org/pdf/2612.43629) are released!
 - 2026.08.07: The [WorldClaw 1.0](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/v1/) project page and [paper](https://arxiv.org/abs/2608.05248) are released!
 
