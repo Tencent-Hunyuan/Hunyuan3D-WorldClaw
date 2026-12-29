@@ -1,9 +1,9 @@
-import { initExhibitPlayers, initHomeGallery } from "./home-gallery.js?v=4c0b2d9cf44f";
+import { initExhibitPlayers, initHomeGallery } from "./home-gallery.js?v=bae30eda383e";
 import { createPointerEffects } from "./pointer-fx.js";
 import {
   RIFT_STYLES, SCENES, CHANNELS, TRACKS, BIBTEX, ATTRIBUTIONS,
   sceneVideo, scenePoster, sceneLayout, sceneViews,
-} from "./data.js?v=73daa85dc3e6";
+} from "./data.js?v=65a5b32c14f9";
 
 /* ───────────────────────── helpers ───────────────────────── */
 const $ = (s, r = document) => r.querySelector(s);
@@ -111,7 +111,7 @@ document.head.appendChild(emStyle);
 const heroChars = $$("[data-split-chars]").flatMap(splitChars);
 const headingWordSets = $$("[data-split-words]").map((el) => ({ el, words: splitWords(el) }));
 
-/* ───────────────────────── hero: Summoner’s Rift ───────────────────────── */
+/* ───────────────────────── hero: Rift ───────────────────────── */
 const hero = $("[data-hero]");
 const stack = $("[data-world-stack]");
 const switchEl = $("[data-style-switch]");
@@ -258,7 +258,7 @@ detailButton.addEventListener("pointerleave", syncStyleTimer);
 $("[data-rift-gallery]").addEventListener("click", (event) => {
   event.currentTarget.focus({ preventScroll: true });
   openLightbox(RIFT_STYLES.map((style) => ({
-    type: "image", src: style.image, title: style.name, sub: "Summoner’s Rift",
+    type: "image", src: style.image, title: style.name, sub: "Rift",
     caption: style.description, alt: style.alt, rift: true, zoom: true,
   })), styleIndex);
 });
