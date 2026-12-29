@@ -69,8 +69,8 @@ export const RIFT_STYLES = [
 
 export const SCENES = [
   {
-    id: "rift", name: "Summoner’s Rift", type: "Three-lane arena", accent: "#62d394",
-    prompt: "Please create a classic Summoner’s Rift scene, with the three lanes (top, middle, and bottom) of both the red and blue teams, the high ground, the defense towers, and the jungle area where monsters reside......",
+    id: "rift", name: "Rift", type: "Three-lane arena", accent: "#62d394",
+    prompt: "Please create a classic Rift scene, with the three lanes (top, middle, and bottom) of both the red and blue teams, the high ground, the defense towers, and the jungle area where monsters reside......",
     oblique: ["River and jungle paths", "Blue stronghold", "Red stronghold", "Forest crossing"],
     walk: ["Stone lane", "Jungle camp", "Golden phoenix", "Red tower"],
   },

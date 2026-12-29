@@ -1,4 +1,4 @@
-import { HOME_OBJECTS } from "./home-objects.js?v=6049e5b70793";
+import { HOME_OBJECTS } from "./home-objects.js?v=27ba804ed584";
 
 const robotTasks = [
   {

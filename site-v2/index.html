@@ -32,7 +32,7 @@
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="js/main.js?v=36ba58bbef3d"></script>
+  <script type="module" src="js/main.js?v=332470a32ba5"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -95,11 +95,11 @@
                   <img data-detail-thumb src="assets/rift/classic-detail-thumb.webp" width="256" height="164" alt="" />
                 </button>
               </div>
-              <div class="style-switch" data-style-switch role="group" aria-label="Choose a Summoner’s Rift style"></div>
+              <div class="style-switch" data-style-switch role="group" aria-label="Choose a Rift style"></div>
             </div>
           </div>
-          <figure class="hero-world" data-hero-world aria-label="Summoner’s Rift">
-            <button type="button" class="rift-stage" data-rift-gallery aria-label="Enlarge Summoner’s Rift and browse the four styles">
+          <figure class="hero-world" data-hero-world aria-label="Rift">
+            <button type="button" class="rift-stage" data-rift-gallery aria-label="Enlarge Rift and browse the four styles">
               <span class="world-stack" data-world-stack data-tilt>
                 <img class="is-active" src="assets/rift/classic-lanes.webp" width="2576" height="1568" fetchpriority="high" alt="A full oblique view of the Rift with two crystal strongholds, roadside camps and an observatory along its three forest lanes." />
               </span>
@@ -201,7 +201,7 @@
               <span class="chip mono" data-scene-type>Three-lane arena</span>
               <span class="mono muted" data-scene-num>01 / 09</span>
             </div>
-            <h3 class="scene-name" data-scene-name>Summoner’s Rift</h3>
+            <h3 class="scene-name" data-scene-name>Rift</h3>
             <figure class="prompt">
               <figcaption class="mono">Scene prompt</figcaption>
               <blockquote data-scene-prompt></blockquote>
@@ -270,12 +270,12 @@
             <section class="room-exhibit" aria-labelledby="room-title">
               <h3 id="room-title">Inside the home</h3>
               <div class="home-screen">
-                <video src="media/smart-home/rooms/tour-six.mp4?v=a5e0cd7cd1" poster="media/smart-home/rooms/tour-six.webp?v=a5e0cd7cd1" width="1280" height="720" controls playsinline preload="none" aria-label="A walk at dusk through six spaces in the chalet">
-                  <track kind="chapters" srclang="en" label="Rooms" src="media/smart-home/rooms/tour-six.vtt?v=a5e0cd7cd1">
+                <video src="media/smart-home/rooms/tour-drape.mp4?v=fd9087147a" poster="media/smart-home/rooms/tour-drape.jpg?v=fd9087147a" width="1280" height="720" controls playsinline preload="none" aria-label="A tour of the chalet from the entry hall to the bedroom">
+                  <track kind="chapters" srclang="en" label="Rooms" src="media/smart-home/rooms/tour-drape.vtt?v=fd9087147a">
                 </video>
               </div>
-              <div class="home-caption"><h4>A walk at dusk</h4><time datetime="PT30S">0:30</time></div>
-              <p>Step inside at dusk, from the coats by the door to the lamps beside the bed.</p>
+              <div class="home-caption"><h4>A walk through the chalet</h4><time datetime="PT24S">0:24</time></div>
+              <p>Step past the coats in the hall and explore the rooms, from the open book on the coffee table to the view across the lake.</p>
               <a class="home-room-link" data-room-views href="media/smart-home/rooms/evening/living-room.webp">View room photos <span aria-hidden="true">↗</span></a>
             </section>
 
@@ -302,18 +302,19 @@
             <section class="furniture-exhibit" aria-labelledby="furniture-title">
               <h3 id="furniture-title">Furniture in motion</h3>
               <div class="home-screen" id="object-player">
-                <video src="media/smart-home/objects/office-chair.mp4" poster="media/smart-home/objects/office-chair.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Office chair. The seat rises and lowers, the backrest reclines, and the chair swivels away from the desk."></video>
+                <video src="media/smart-home/objects/bedside-drawer-patina.mp4" poster="media/smart-home/objects/bedside-drawer-patina.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Bedside drawer. The robot pulls the drawer open by its brass knob, revealing a notebook and pencils, then pushes it shut."></video>
               </div>
               <div class="object-caption">
-                <h4 data-object-name>Office chair</h4>
+                <h4 data-object-name>Bedside drawer</h4>
                 <div class="object-nav" data-object-nav hidden>
                   <span class="object-count" aria-hidden="true" data-object-count>1 / 5</span>
                   <button type="button" data-object-prev aria-controls="object-player" aria-label="Previous object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
                   <button type="button" data-object-next aria-controls="object-player" aria-label="Next object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
                 </div>
               </div>
-              <p data-object-action>The seat rises and lowers, the backrest reclines, and the chair swivels away from the desk.</p>
+              <p data-object-action>The robot pulls the drawer open by its brass knob, revealing a notebook and pencils, then pushes it shut.</p>
               <span class="sr-only" role="status" data-object-status></span>
+              <noscript><p><a class="home-room-link" href="media/smart-home/objects/espresso-patina.mp4">Espresso machine</a> · <a class="home-room-link" href="media/smart-home/objects/fryer-basket-patina.mp4">Air fryer</a> · <a class="home-room-link" href="media/smart-home/objects/knit-pouf-patina.mp4">Knitted pouf</a> · <a class="home-room-link" href="media/smart-home/objects/tilt-out-patina.mp4">Tilt-out shoe cabinet</a></p></noscript>
             </section>
           </div>
 
