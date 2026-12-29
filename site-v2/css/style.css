@@ -435,7 +435,7 @@ svg.fill { fill: currentColor; stroke: none; }
 
 /* ---------- Project credits ---------- */
 .project-credits {
-  display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1.2fr) 3fr;
+  display: grid; grid-template-columns: 3fr minmax(max-content, 1.2fr) minmax(max-content, 1fr);
   gap: 12px clamp(20px, 3vw, 52px);
   margin-block: 0; padding-top: clamp(12px, 2.4svh, 24px); border-top: 1px solid var(--line-2);
   scroll-margin-top: 96px;
@@ -454,8 +454,8 @@ svg.fill { fill: currentColor; stroke: none; }
   .hero { padding-bottom: 14px; }
 }
 @media (max-width: 719px), (max-width: 900px) and (min-height: 960px) {
-  .project-credits { grid-template-columns: max-content 1fr; padding-top: 1.6svh; gap: 10px 7vw; }
-  .project-credits > div:last-child { grid-column: 1 / -1; }
+  .project-credits { grid-template-columns: 1fr max-content; padding-top: 1.6svh; gap: 10px 7vw; }
+  .project-credits > div:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 719px) {
   .nav { top: 9px; height: 52px; }
